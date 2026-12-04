@@ -88,6 +88,7 @@ class field_controller extends \core_customfield\field_controller {
         } else if (!empty($data['configdata']['defaultvalue'])) {
             $defaultvalue = $data['configdata']['defaultvalue'];
             foreach (explode(',', $defaultvalue) as $val) {
+                $val = trim($val);
                 $defaultkey = array_search($val, $options);
                 if ($defaultkey === false) {
                     $errors['configdata[defaultvalue]'] = get_string(
