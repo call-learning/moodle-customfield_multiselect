@@ -125,6 +125,25 @@ class data_controller extends \core_customfield\data_controller {
     }
 
     /**
+     * Validate required selections after the form has removed invalid option values.
+     *
+     * @param array $data
+     * @param array $files
+     * @return array
+     */
+    public function instance_form_validation(array $data, array $files): array {
+        $errors = parent::instance_form_validation($data, $files);
+        if ($this->get_field()->get_configdata_property('required')) {
+            $elementname = $this->get_form_element_name();
+            $value = $data[$elementname] ?? [];
+            if ($value === [] || $value === '') {
+                $errors[$elementname] = get_string('err_required', 'form');
+            }
+        }
+        return $errors;
+    }
+
+    /**
      * Saves the data coming from form
      *
      * @param \stdClass $datanew data coming from the form
