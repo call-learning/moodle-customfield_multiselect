@@ -200,18 +200,17 @@ class data_controller extends \core_customfield\data_controller {
         if (!$valuesarray) {
             $valuesarray = [];
         }
-        $commasepoptionvalues = "";
+        $optionvalues = [];
         $options = $this->get_field()->get_options();
         foreach ($valuesarray as $val) {
-            if (!empty($options[$val])) {
-                $commasepoptionvalues .= (empty($commasepoptionvalues) ? '' : ', ') .
-                    format_string(
-                        $options[$val],
-                        true,
-                        ['context' => $this->get_field()->get_handler()->get_configuration_context()]
-                    );
+            if (array_key_exists($val, $options)) {
+                $optionvalues[] = format_string(
+                    $options[$val],
+                    true,
+                    ['context' => $this->get_field()->get_handler()->get_configuration_context()]
+                );
             }
         }
-        return $commasepoptionvalues;
+        return implode(', ', $optionvalues);
     }
 }
