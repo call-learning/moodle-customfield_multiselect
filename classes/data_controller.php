@@ -173,12 +173,25 @@ class data_controller extends \core_customfield\data_controller {
     }
 
     /**
+     * Compare the scalar storage value rather than the array submitted by autocomplete.
+     *
+     * @param mixed $value
+     * @return bool
+     */
+    protected function is_unique($value): bool {
+        return parent::is_unique(is_array($value) ? implode(',', $value) : $value);
+    }
+
+    /**
      * Checks if the value is empty
      *
      * @param mixed $value
      * @return bool
      */
     protected function is_empty($value): bool {
+        if (is_array($value)) {
+            return count($value) === 0;
+        }
         return trim($value) === "";
     }
 
