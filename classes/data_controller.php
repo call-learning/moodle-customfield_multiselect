@@ -48,7 +48,7 @@ class data_controller extends \core_customfield\data_controller {
         $values = explode(",", $defaultvalue);
 
         foreach ($values as $val) {
-            $index = $this->get_option_index($val, $options);
+            $index = $this->get_option_index(trim($val), $options);
             if ($index !== false) {
                 $defaultvaluesarray[] = intval($index);
             }
